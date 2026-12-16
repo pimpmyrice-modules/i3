@@ -3,37 +3,30 @@ font pango:{{font.normal.family}} {{font.normal.style}} {{font.normal.size}}
 gaps inner {{gaps.inner}}
 gaps outer {{gaps.outer}}
 
-#border_radius {{border.radius}}
+default_border pixel {{border.width}}
+default_floating_border pixel {{border.width}}
 
-for_window [class=.*] border pixel {{border.width}}
+# class                 border                     background                 text                       indicator                  child_border
+client.focused          {{border.active.hex}}      {{border.active.hex}}      {{border.active.contrasting().hex}} {{border.active.adjusted(sat="-5", val="-5").hex}} {{border.active.hex}}
+client.focused_inactive {{border.inactive.hex}}    {{border.inactive.hex}}    {{normal.fg.hex}}          {{border.inactive.hex}}    {{border.inactive.hex}}
+client.unfocused        {{border.inactive.hex}}    {{normal.bg.hex}}          {{muted.bg.hex}}           {{border.inactive.hex}}    {{border.inactive.hex}}
+client.urgent           {{destructive.bg.hex}}     {{destructive.bg.hex}}     {{destructive.fg.hex}}     {{destructive.bg.hex}}     {{destructive.bg.hex}}
+client.placeholder      {{normal.bg.hex}}          {{normal.bg.hex}}          {{normal.fg.hex}}          {{normal.bg.hex}}          {{normal.bg.hex}}
 
-
-set $active {{border.active}}
-set $inactive {{border.inactive}}
-set $active.ind {{border.active.adjusted(sat="-5", val="-5")}}
-set $inactive.ind {{border.inactive.adjusted(sat="-5", val="-5")}}
-
-# TODO colors
-# class                 border  backgr. text    indicator child_border
-client.focused          $active #285577 #ffffff $active.ind   $active
-client.focused_inactive #333333 #5f676a #ffffff #484e50   #5f676a
-client.unfocused        $inactive #222222 #888888 $inactive.ind   $inactive
-client.urgent           #2f343a #900000 #ffffff #900000   #900000
-client.placeholder      #000000 #0c0c0c #ffffff #000000   #0c0c0c
-
-client.background       #ffffff
+client.background       {{normal.bg.hex}}
 
 bar {
     status_command i3status
     colors {
-        background {{bar.bg}}
-        statusline {{bar.fg}}
-        separator {{border.inactive}}
+        background {{bar.bg.hex}}
+        statusline {{bar.fg.hex}}
+        separator {{border.inactive.hex}}
 
-        focused_workspace  {{accent.bg.adjusted(sat="-5", val="-5")}} {{accent.bg}} {{accent.fg}}
-        active_workspace   #333333 #5f676a #ffffff
-        inactive_workspace #333333 #222222 #888888
-        urgent_workspace   #2f343a #900000 #ffffff
-        binding_mode       #2f343a #900000 #ffffff
+        #                  border                                              background         text
+        focused_workspace  {{accent.bg.adjusted(sat="-5", val="-5").hex}}     {{accent.bg.hex}}  {{accent.fg.hex}}
+        active_workspace   {{border.inactive.hex}}                             {{bar.bg.hex}}     {{bar.fg.hex}}
+        inactive_workspace {{bar.bg.hex}}                                      {{bar.bg.hex}}     {{muted.bg.hex}}
+        urgent_workspace   {{destructive.bg.hex}}                              {{destructive.bg.hex}} {{destructive.fg.hex}}
+        binding_mode       {{destructive.bg.hex}}                              {{destructive.bg.hex}} {{destructive.fg.hex}}
     }
 }
