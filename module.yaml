@@ -2,14 +2,11 @@
 
 os:
 -   linux
-
 on_events:
     theme_apply:
+    -   action: file
+        target: '{{CONFIG_DIR}}/i3/pimp.conf'
     -   action: if_running
         program_name: i3
-    -   action: file
-        target: '{{CONFIG_DIR}}/i3/pimp.conf'
-    -   action: file
-        target: '{{CONFIG_DIR}}/i3/pimp.conf'
     -   action: shell
         command: i3-msg reload
