@@ -1,16 +1,15 @@
 # yaml-language-server: $schema=../../.json_schemas/module.json
 
 os:
-  - linux
+-   linux
 
-run:
-  - action: if_running
-    program_name: i3
-  - action: file
-    target: "{{config_dir}}/i3/pimp.conf"
-    
-  - action: file
-    target: "{{config_dir}}/i3/pimp.conf"
-
-  - action: shell
-    command: i3-msg reload
+on_events:
+    theme_apply:
+    -   action: if_running
+        program_name: i3
+    -   action: file
+        target: '{{CONFIG_DIR}}/i3/pimp.conf'
+    -   action: file
+        target: '{{CONFIG_DIR}}/i3/pimp.conf'
+    -   action: shell
+        command: i3-msg reload
